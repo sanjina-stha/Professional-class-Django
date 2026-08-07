@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple blog built with Django.">
   <title>{% block title %}{% endblock %} | My Blog</title>
   <link rel="stylesheet" href="{% static 'css/style.css' %}"/>
 </head>
@@ -11,12 +12,13 @@
   <header>
     <nav>
       <ul>
-        <li><a href={% url 'blog:home' %}>Home</a></li>
-        <li><a href='/about'>About</a></li>
-        <li><a href="#">Search</a></li>
+        <li><a href="{% url 'blog:home' %}">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="{% url 'blog:post_create' %}">Create new post</a></li>
+        <li><a href="{% url 'blog:post_list' %}">Search</a></li>
       </ul>
     </nav>
- </header>
+  </header>
 
   <main>
     {% block content %} {% endblock %}
